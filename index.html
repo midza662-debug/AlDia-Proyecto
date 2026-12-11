@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Al Día</title>
+
+    <!-- Estilos: primero la base (lo compartido), luego uno por módulo -->
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+    <link rel="stylesheet" href="css/perfil.css" />
+    <link rel="stylesheet" href="css/materias.css" />
+    <link rel="stylesheet" href="css/horario.css" />
+    <link rel="stylesheet" href="css/tareas.css" />
+    <link rel="stylesheet" href="css/calendario.css" />
+    <link rel="stylesheet" href="css/sga.css" />
+    <link rel="stylesheet" href="css/enfoque.css" />
+  </head>
+  <body>
+    <!--
+      REGLA DEL EQUIPO: cada módulo vive en su propia sección <section id="v-...">.
+      Edita SOLO la tuya. El resto (menú, modal, scripts) se cambia avisando al grupo.
+    -->
+
+    <!-- ========== INICIO DE SESIÓN / REGISTRO — responsable: ______ ========== -->
+    <!-- Empieza oculto: auth.js lo muestra cuando no hay sesión iniciada -->
+    <section id="auth" class="auth oculto"></section>
+
+    <!-- ========== APLICACIÓN ========== -->
+    <div id="app" class="app">
+      <!-- Menú lateral (computadora) -->
+      <aside class="lateral">
+        <div class="logo">
+          Al D<span class="i">ı<b>✓</b></span
+          >a
+        </div>
+        <p class="lema">Tu semestre, siempre al día.</p>
+        <nav class="menu">
+          <button data-v="materias"><span>📚</span>Materias</button>
+          <button data-v="horario"><span>🕒</span>Horario</button>
+          <button data-v="tareas">
+            <span>✅</span>Tareas<i class="badge oculto" id="badgeTareas">0</i>
+          </button>
+          <button data-v="calendario"><span>📅</span>Calendario</button>
+          <button data-v="sga"><span>📊</span>Promedio SGA</button>
+          <button data-v="enfoque"><span>🎯</span>Enfoque</button>
+          <button data-v="perfil"><span>👤</span>Perfil</button>
+        </nav>
+        <div class="usuario">
+          <div class="avatar" data-avatar></div>
+          <div class="usuario-txt"><strong data-nombre></strong><small data-correo></small></div>
+          <button class="icono" id="btnSalir" aria-label="Cerrar sesión">⎋</button>
+        </div>
+      </aside>
+
+      <div class="principal">
+        <!-- Barra superior (teléfono) -->
+        <header class="topbar">
+          <div class="logo">
+            Al D<span class="i">ı<b>✓</b></span
+            >a
+          </div>
+          <div class="avatar" data-avatar></div>
+        </header>
+
+        <main class="contenido">
+          <!-- ===== MATERIAS — responsable: MEIBOL ===== -->
+          <section class="vista" id="v-materias">
+            <h1>Mis materias</h1>
+            <p class="en-construccion">Módulo en construcción.</p>
+          </section>
+
+          <!-- ===== CUADERNO (dentro de cada materia) — responsable: MEIBOL ===== -->
+          <section class="vista oculto" id="v-cuaderno">
+            <h1>Cuaderno</h1>
+            <p class="en-construccion">Módulo en construcción.</p>
+          </section>
+
+          <!-- ===== HORARIO — responsable: MEIBOL ===== -->
+          <section class="vista oculto" id="v-horario">
+            <h1>Mi horario</h1>
+            <p class="en-construccion">Módulo en construcción.</p>
+          </section>
+
+          <!-- ===== TAREAS — responsable: ROGEL ===== -->
+          <section class="vista oculto" id="v-tareas">
+            <h1>Tareas</h1>
+            <p class="en-construccion">Módulo en construcción.</p>
+          </section>
+
+          <!-- ===== CALENDARIO — responsable: ROGEL ===== -->
+          <section class="vista oculto" id="v-calendario">
+            <h1>Calendario</h1>
+            <p class="en-construccion">Módulo en construcción.</p>
+          </section>
+
+          <!-- ===== PROMEDIO SGA — responsable: NOHELIA ===== -->
+          <section class="vista oculto" id="v-sga">
+            <h1>Promedio SGA</h1>
+            <p class="en-construccion">Módulo en construcción.</p>
+          </section>
+
+          <!-- ===== ENFOQUE — responsable: NOHELIA ===== -->
+          <section class="vista oculto" id="v-enfoque">
+            <h1>Enfoque</h1>
+            <p class="en-construccion">Módulo en construcción.</p>
+          </section>
+
+          <!-- ===== PERFIL — responsable: ANDRÉ ===== -->
+          <section class="vista oculto" id="v-perfil">
+            <h1>Mi perfil</h1>
+            <p class="en-construccion">Módulo en construcción.</p>
+          </section>
+
+          <!-- ===== MÁS (solo teléfono) — compartido ===== -->
+          <section class="vista oculto" id="v-mas">
+            <h1>Más</h1>
+            <div class="lista menu-mas">
+              <button class="tarjeta" data-v="sga">📊 Promedio SGA</button>
+              <button class="tarjeta" data-v="enfoque">🎯 Enfoque</button>
+              <button class="tarjeta" data-v="perfil">👤 Perfil</button>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Barra inferior (teléfono) -->
+      <nav class="nav">
+        <button data-v="materias"><span>📚</span>Materias</button>
+        <button data-v="horario"><span>🕒</span>Horario</button>
+        <button data-v="tareas"><span>✅</span>Tareas</button>
+        <button data-v="calendario"><span>📅</span>Calendario</button>
+        <button data-v="mas"><span>⋯</span>Más</button>
+      </nav>
+    </div>
+
+    <!-- Ventana para confirmar eliminar (compartida) -->
+    <div class="modal oculto" id="modal">
+      <div class="modal-caja">
+        <p id="modalTxt"></p>
+        <small id="modalSub"></small>
+        <div class="modal-bot">
+          <button class="btn-secundario" id="mNo">Cancelar</button>
+          <button class="btn-peligro" id="mSi">Eliminar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts: core primero (lo usan todos), app al final (arranca todo) -->
+    <script src="js/core.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/perfil.js"></script>
+    <script src="js/materias.js"></script>
+    <script src="js/horario.js"></script>
+    <script src="js/tareas.js"></script>
+    <script src="js/calendario.js"></script>
+    <script src="js/sga.js"></script>
+    <script src="js/enfoque.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
